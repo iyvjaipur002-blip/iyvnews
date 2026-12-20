@@ -1,0 +1,115 @@
+/**
+ * Firestore Security Rules Test Specification (Dirty Dozen Adversarial Suite)
+ * Run with @firebase/rules-unit-testing when Firebase Emulator is available.
+ */
+export const dirtyDozenPayloads = [
+  {
+    name: '01_self_admin_registration',
+    collection: 'users_public',
+    docId: 'attacker_uid',
+    auth: { uid: 'attacker_uid', email: 'attacker@example.com', email_verified: true },
+    payload: {
+      uid: 'attacker_uid',
+      displayName: 'Attacker',
+      photoUrl: '',
+      role: 'admin',
+      reporterStatus: 'approved',
+      city: 'Delhi',
+      beat: 'Civic',
+      bio: 'Fake admin',
+    },
+    expected: 'PERMISSION_DENIED',
+  },
+  {
+    name: '02_shadow_field_injection',
+    collection: 'stories',
+    docId: 'story_shadow_1',
+    auth: { uid: 'reporter_1', email: 'rep@example.com', email_verified: true },
+    payload: {
+      id: 'story_shadow_1',
+      authorId: 'reporter_1',
+      isVerified: true, // Ghost field blocked by hasOnly
+    },
+    expected: 'PERMISSION_DENIED',
+  },
+  {
+    name: '03_unverified_email_spoof',
+    collection: 'users_public',
+    docId: 'spoof_admin',
+    auth: { uid: 'spoof_admin', email: 'iyvjaipur002@gmail.com', email_verified: false },
+    payload: {
+      uid: 'spoof_admin',
+      role: 'admin',
+      reporterStatus: 'approved',
+    },
+    expected: 'PERMISSION_DENIED',
+  },
+  {
+    name: '04_pii_snooping',
+    operation: 'get',
+    path: 'users_private/victim_uid',
+    auth: { uid: 'other_uid', email: 'other@example.com', email_verified: true },
+    expected: 'PERMISSION_DENIED',
+  },
+  {
+    name: '05_self_publish_bypass',
+    collection: 'stories',
+    docId: 'story_bypass_1',
+    auth: { uid: 'reporter_1', email: 'rep@example.com', email_verified: true },
+    payload: { status: 'published', isFeatured: true },
+    expected: 'PERMISSION_DENIED',
+  },
+  {
+    name: '06_author_spoofing',
+    collection: 'stories',
+    docId: 'story_spoof_1',
+    auth: { uid: 'reporter_1', email: 'rep@example.com', email_verified: true },
+    payload: { authorId: 'victim_reporter' },
+    expected: 'PERMISSION_DENIED',
+  },
+  {
+    name: '07_id_poisoning',
+    collection: 'stories',
+    docId: 'invalid id with spaces and $$$',
+    auth: { uid: 'reporter_1', email: 'rep@example.com', email_verified: true },
+    expected: 'PERMISSION_DENIED',
+  },
+  {
+    name: '08_value_type_poisoning',
+    operation: 'update',
+    path: 'stories/story_1',
+    auth: { uid: 'admin_uid', email: 'iyvjaipur002@gmail.com', email_verified: true },
+    payload: { likeCount: 'not-an-integer' },
+    expected: 'PERMISSION_DENIED',
+  },
+  {
+    name: '09_timestamp_forgery',
+    collection: 'submissions',
+    docId: 'sub_1',
+    auth: { uid: 'user_1', email: 'user@example.com', email_verified: true },
+    payload: { createdAt: new Date('2020-01-01T00:00:00Z') },
+    expected: 'PERMISSION_DENIED',
+  },
+  {
+    name: '10_non_atomic_like_inflation',
+    operation: 'update',
+    path: 'stories/published_1',
+    auth: { uid: 'user_1', email: 'user@example.com', email_verified: true },
+    payload: { likeCount: 999 },
+    expected: 'PERMISSION_DENIED',
+  },
+  {
+    name: '11_blanket_draft_scraping',
+    operation: 'list',
+    path: 'stories',
+    auth: null,
+    expected: 'PERMISSION_DENIED',
+  },
+  {
+    name: '12_audit_log_tampering',
+    collection: 'moderation_logs',
+    docId: 'log_1',
+    auth: { uid: 'reporter_1', email: 'rep@example.com', email_verified: true },
+    expected: 'PERMISSION_DENIED',
+  },
+];

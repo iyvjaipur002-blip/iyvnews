@@ -1,0 +1,812 @@
+{
+  "entities": {
+    "UserPublic": {
+      "title": "UserPublic",
+      "description": "Publicly readable journalist and contributor profile without PII.",
+      "type": "object",
+      "properties": {
+        "uid": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "displayName": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 100
+        },
+        "photoUrl": {
+          "type": "string",
+          "maxLength": 500
+        },
+        "role": {
+          "type": "string",
+          "enum": ["reader", "reporter", "moderator", "admin"]
+        },
+        "reporterStatus": {
+          "type": "string",
+          "enum": ["none", "pending", "approved", "rejected"]
+        },
+        "city": {
+          "type": "string",
+          "maxLength": 80
+        },
+        "beat": {
+          "type": "string",
+          "maxLength": 80
+        },
+        "bio": {
+          "type": "string",
+          "maxLength": 400
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "uid",
+        "displayName",
+        "photoUrl",
+        "role",
+        "reporterStatus",
+        "city",
+        "beat",
+        "bio",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "UserPrivate": {
+      "title": "UserPrivate",
+      "description": "Isolated PII and reporter verification application details.",
+      "type": "object",
+      "properties": {
+        "uid": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "email": {
+          "type": "string",
+          "minLength": 3,
+          "maxLength": 160
+        },
+        "phone": {
+          "type": "string",
+          "maxLength": 30
+        },
+        "portfolioUrl": {
+          "type": "string",
+          "maxLength": 400
+        },
+        "applicationNote": {
+          "type": "string",
+          "maxLength": 1000
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "uid",
+        "email",
+        "phone",
+        "portfolioUrl",
+        "applicationNote",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "Story": {
+      "title": "Story",
+      "description": "Bilingual article or video report published or awaiting editorial moderation.",
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "authorId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "authorName": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 100
+        },
+        "authorCity": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 80
+        },
+        "mediaType": {
+          "type": "string",
+          "enum": ["article", "video"]
+        },
+        "category": {
+          "type": "string",
+          "enum": ["civic", "campus", "tech", "climate", "culture", "careers", "election"]
+        },
+        "titleEn": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 180
+        },
+        "titleHi": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 220
+        },
+        "summaryEn": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 500
+        },
+        "summaryHi": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 600
+        },
+        "bodyEn": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 15000
+        },
+        "bodyHi": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 15000
+        },
+        "coverImageUrl": {
+          "type": "string",
+          "maxLength": 500
+        },
+        "videoUrl": {
+          "type": "string",
+          "maxLength": 500
+        },
+        "readOrDuration": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 40
+        },
+        "isFeatured": {
+          "type": "boolean"
+        },
+        "status": {
+          "type": "string",
+          "enum": ["pending_review", "changes_requested", "published", "rejected"]
+        },
+        "moderationNote": {
+          "type": "string",
+          "maxLength": 600
+        },
+        "moderatedBy": {
+          "type": "string",
+          "maxLength": 128
+        },
+        "likeCount": {
+          "type": "integer"
+        },
+        "viewCount": {
+          "type": "integer"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "id",
+        "authorId",
+        "authorName",
+        "authorCity",
+        "mediaType",
+        "category",
+        "titleEn",
+        "titleHi",
+        "summaryEn",
+        "summaryHi",
+        "bodyEn",
+        "bodyHi",
+        "coverImageUrl",
+        "videoUrl",
+        "readOrDuration",
+        "isFeatured",
+        "status",
+        "moderationNote",
+        "moderatedBy",
+        "likeCount",
+        "viewCount",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "Submission": {
+      "title": "Submission",
+      "description": "Community youth submission or news tip awaiting desk moderation.",
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "submitterId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "submitterName": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 100
+        },
+        "city": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 80
+        },
+        "submissionType": {
+          "type": "string",
+          "enum": ["news_tip", "campus_report", "video_pitch", "opinion"]
+        },
+        "language": {
+          "type": "string",
+          "enum": ["en", "hi", "bilingual"]
+        },
+        "headline": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 200
+        },
+        "details": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 3000
+        },
+        "mediaLink": {
+          "type": "string",
+          "maxLength": 500
+        },
+        "status": {
+          "type": "string",
+          "enum": ["pending", "approved", "rejected"]
+        },
+        "reviewerNote": {
+          "type": "string",
+          "maxLength": 500
+        },
+        "reviewedBy": {
+          "type": "string",
+          "maxLength": 128
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "id",
+        "submitterId",
+        "submitterName",
+        "city",
+        "submissionType",
+        "language",
+        "headline",
+        "details",
+        "mediaLink",
+        "status",
+        "reviewerNote",
+        "reviewedBy",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "StoryLike": {
+      "title": "StoryLike",
+      "description": "Verified reader appreciation record atomically linked to Story likeCount.",
+      "type": "object",
+      "properties": {
+        "storyId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "userId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["storyId", "userId", "createdAt"]
+    },
+    "ModerationLog": {
+      "title": "ModerationLog",
+      "description": "Immutable editorial moderation and RBAC audit record.",
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "actorId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "actorName": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 100
+        },
+        "actionType": {
+          "type": "string",
+          "enum": [
+            "approve_reporter",
+            "reject_reporter",
+            "change_role",
+            "publish_story",
+            "request_changes",
+            "reject_story",
+            "approve_submission",
+            "reject_submission",
+            "seed_portal",
+            "update_settings",
+            "update_admin_access",
+            "update_election"
+          ]
+        },
+        "targetType": {
+          "type": "string",
+          "enum": ["user", "story", "submission", "system"]
+        },
+        "targetId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128
+        },
+        "targetTitle": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 200
+        },
+        "note": {
+          "type": "string",
+          "maxLength": 500
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "id",
+        "actorId",
+        "actorName",
+        "actionType",
+        "targetType",
+        "targetId",
+        "targetTitle",
+        "note",
+        "createdAt"
+      ]
+    },
+    "SiteSettings": {
+      "title": "SiteSettings",
+      "description": "Public bilingual portal settings, breaking ticker override, and live highlight controls.",
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "portalTitleEn": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 120
+        },
+        "portalTitleHi": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 150
+        },
+        "editionTaglineEn": {
+          "type": "string",
+          "maxLength": 180
+        },
+        "editionTaglineHi": {
+          "type": "string",
+          "maxLength": 220
+        },
+        "logoUrl": {
+          "type": "string",
+          "maxLength": 500
+        },
+        "breakingEnabled": {
+          "type": "boolean"
+        },
+        "breakingCustomEn": {
+          "type": "string",
+          "maxLength": 240
+        },
+        "breakingCustomHi": {
+          "type": "string",
+          "maxLength": 280
+        },
+        "liveEnabled": {
+          "type": "boolean"
+        },
+        "liveHeadingEn": {
+          "type": "string",
+          "maxLength": 140
+        },
+        "liveHeadingHi": {
+          "type": "string",
+          "maxLength": 180
+        },
+        "liveSubEn": {
+          "type": "string",
+          "maxLength": 220
+        },
+        "liveSubHi": {
+          "type": "string",
+          "maxLength": 260
+        },
+        "videoDeskHeadingEn": { "type": "string", "maxLength": 160 },
+        "videoDeskHeadingHi": { "type": "string", "maxLength": 200 },
+        "videoDeskSubEn": { "type": "string", "maxLength": 240 },
+        "videoDeskSubHi": { "type": "string", "maxLength": 280 },
+        "sharePortalHeadingEn": { "type": "string", "maxLength": 160 },
+        "sharePortalHeadingHi": { "type": "string", "maxLength": 200 },
+        "sharePortalSubEn": { "type": "string", "maxLength": 240 },
+        "sharePortalSubHi": { "type": "string", "maxLength": 280 },
+        "footerTaglineEn": { "type": "string", "maxLength": 240 },
+        "footerTaglineHi": { "type": "string", "maxLength": 280 },
+        "showElectionStrip": { "type": "boolean" },
+        "showReportersStrip": { "type": "boolean" },
+        "showShareBanner": { "type": "boolean" },
+        "updatedBy": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "id",
+        "portalTitleEn",
+        "portalTitleHi",
+        "editionTaglineEn",
+        "editionTaglineHi",
+        "breakingEnabled",
+        "breakingCustomEn",
+        "breakingCustomHi",
+        "liveEnabled",
+        "liveHeadingEn",
+        "liveHeadingHi",
+        "liveSubEn",
+        "liveSubHi",
+        "updatedBy",
+        "updatedAt"
+      ]
+    },
+    "AdminAccessConfig": {
+      "title": "AdminAccessConfig",
+      "description": "Isolated allowlist of authorized admin email addresses (Admin-only).",
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "authorizedEmails": {
+          "type": "array",
+          "maxItems": 10,
+          "items": {
+            "type": "string",
+            "maxLength": 160
+          }
+        },
+        "updatedBy": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["id", "authorizedEmails", "updatedBy", "updatedAt"]
+    },
+    "ElectionRace": {
+      "title": "ElectionRace",
+      "description": "Live election scoreboard, seat tally, turnout metrics, and contender breakdown.",
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "titleEn": { "type": "string", "minLength": 1, "maxLength": 160 },
+        "titleHi": { "type": "string", "minLength": 1, "maxLength": 200 },
+        "regionEn": { "type": "string", "minLength": 1, "maxLength": 100 },
+        "regionHi": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "status": {
+          "type": "string",
+          "enum": ["upcoming", "voting_open", "live_counting", "results_declared"]
+        },
+        "totalSeats": { "type": "integer" },
+        "declaredSeats": { "type": "integer" },
+        "turnoutPercent": { "type": "number" },
+        "youthVoterPercent": { "type": "number" },
+        "highlightEn": { "type": "string", "maxLength": 260 },
+        "highlightHi": { "type": "string", "maxLength": 300 },
+        "contenders": { "type": "array", "maxItems": 8 },
+        "updatedBy": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "id",
+        "titleEn",
+        "titleHi",
+        "regionEn",
+        "regionHi",
+        "status",
+        "totalSeats",
+        "declaredSeats",
+        "turnoutPercent",
+        "youthVoterPercent",
+        "highlightEn",
+        "highlightHi",
+        "contenders",
+        "updatedBy",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "ElectionPoll": {
+      "title": "ElectionPoll",
+      "description": "Youth voter priority poll with bounded option tallies.",
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "questionEn": { "type": "string", "minLength": 1, "maxLength": 200 },
+        "questionHi": { "type": "string", "minLength": 1, "maxLength": 240 },
+        "optionsEn": { "type": "array", "maxItems": 6 },
+        "optionsHi": { "type": "array", "maxItems": 6 },
+        "optionVotes": { "type": "array", "maxItems": 6 },
+        "totalVotes": { "type": "integer" },
+        "isActive": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "id",
+        "questionEn",
+        "questionHi",
+        "optionsEn",
+        "optionsHi",
+        "optionVotes",
+        "totalVotes",
+        "isActive",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "ElectionVote": {
+      "title": "ElectionVote",
+      "description": "Verified reader vote record atomically linked to ElectionPoll.",
+      "type": "object",
+      "properties": {
+        "pollId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "userId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "optionIndex": { "type": "integer" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["pollId", "userId", "optionIndex", "createdAt"]
+    },
+    "Advertisement": {
+      "title": "Advertisement",
+      "description": "Local sponsor advertisement with photo or video creative shared across news stories.",
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "ownerId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "businessName": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 100
+        },
+        "city": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 80
+        },
+        "mediaType": {
+          "type": "string",
+          "enum": ["photo", "video"]
+        },
+        "mediaUrl": {
+          "type": "string",
+          "maxLength": 500
+        },
+        "headline": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 160
+        },
+        "description": {
+          "type": "string",
+          "maxLength": 400
+        },
+        "targetUrl": {
+          "type": "string",
+          "maxLength": 500
+        },
+        "contactPhone": {
+          "type": "string",
+          "maxLength": 30
+        },
+        "placement": {
+          "type": "string",
+          "enum": ["every_news", "homepage_banner", "sidebar"]
+        },
+        "status": {
+          "type": "string",
+          "enum": ["pending", "active", "paused", "rejected"]
+        },
+        "viewCount": { "type": "integer" },
+        "clickCount": { "type": "integer" },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "id",
+        "ownerId",
+        "businessName",
+        "city",
+        "mediaType",
+        "mediaUrl",
+        "headline",
+        "description",
+        "targetUrl",
+        "contactPhone",
+        "placement",
+        "status",
+        "viewCount",
+        "clickCount",
+        "createdAt",
+        "updatedAt"
+      ]
+    }
+  },
+  "firestore": {
+    "/users_public/{userId}": {
+      "schema": { "$ref": "#/entities/UserPublic" },
+      "description": "Public journalist/contributor profile without PII."
+    },
+    "/users_private/{userId}": {
+      "schema": { "$ref": "#/entities/UserPrivate" },
+      "description": "Isolated PII and reporter verification notes."
+    },
+    "/stories/{storyId}": {
+      "schema": { "$ref": "#/entities/Story" },
+      "description": "Bilingual news articles and video reports."
+    },
+    "/submissions/{submissionId}": {
+      "schema": { "$ref": "#/entities/Submission" },
+      "description": "Citizen/youth news tips and story pitches for moderation."
+    },
+    "/story_likes/{likeId}": {
+      "schema": { "$ref": "#/entities/StoryLike" },
+      "description": "Reader like records synchronized atomically with stories.likeCount."
+    },
+    "/moderation_logs/{logId}": {
+      "schema": { "$ref": "#/entities/ModerationLog" },
+      "description": "Append-only audit trail for editorial and role approvals."
+    },
+    "/site_settings/{settingId}": {
+      "schema": { "$ref": "#/entities/SiteSettings" },
+      "description": "Non-PII live website configuration and breaking/live broadcast settings."
+    },
+    "/admin_access/{docId}": {
+      "schema": { "$ref": "#/entities/AdminAccessConfig" },
+      "description": "Admin-isolated email allowlist for co-administrators."
+    },
+    "/election_races/{raceId}": {
+      "schema": { "$ref": "#/entities/ElectionRace" },
+      "description": "Live election seat tallies, turnout metrics, and constituency bulletins."
+    },
+    "/election_polls/{pollId}": {
+      "schema": { "$ref": "#/entities/ElectionPoll" },
+      "description": "Youth voter priority polls."
+    },
+    "/election_votes/{voteId}": {
+      "schema": { "$ref": "#/entities/ElectionVote" },
+      "description": "Verified user poll votes atomically synced with election_polls."
+    },
+    "/advertisements/{adId}": {
+      "schema": { "$ref": "#/entities/Advertisement" },
+      "description": "Local sponsor photo and video advertisements shown across news stories."
+    }
+  }
+}

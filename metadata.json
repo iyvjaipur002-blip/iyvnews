@@ -1,0 +1,6 @@
+{
+  "name": "India's Youth Voice News Portal",
+  "description": "केवल हिन्दी युवा पत्रकारिता न्यूज़ पोर्टल — युवा संवाददाताओं के लेख, वीडियो रिपोर्ट, चुनाव कवरेज, सामुदायिक समाचार और संपादकीय प्रबंधन।",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

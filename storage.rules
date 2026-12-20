@@ -1,0 +1,67 @@
+rules_version = '2';
+
+// Deploy these rules in Firebase Console -> Storage -> Rules for project: skilful-almanac-71w5c
+// Note: 5 GB uploads require Firebase Storage enabled on the Blaze (pay-as-you-go) plan.
+service firebase.storage {
+  match /b/{bucket}/o {
+    function isSignedInVerified() {
+      return request.auth != null && request.auth.token.email_verified == true;
+    }
+
+    function isRootAdmin() {
+      return isSignedInVerified() &&
+        request.auth.token.email.lower() == 'iyvjaipur002@gmail.com';
+    }
+
+    function isWithinFiveGb() {
+      return request.resource != null &&
+        request.resource.size > 0 &&
+        request.resource.size <= 5 * 1024 * 1024 * 1024;
+    }
+
+    // News cover photos (public read, verified owner or admin write, up to 5 GB)
+    match /news_media/photos/{userId}/{fileName} {
+      allow read: if true;
+      allow create, update: if isSignedInVerified() &&
+        (request.auth.uid == userId || isRootAdmin()) &&
+        isWithinFiveGb() &&
+        request.resource.contentType.matches('image/.*');
+      allow delete: if isRootAdmin() || (isSignedInVerified() && request.auth.uid == userId);
+    }
+
+    // News videos (public read, verified owner or admin write, up to 5 GB)
+    match /news_media/videos/{userId}/{fileName} {
+      allow read: if true;
+      allow create, update: if isSignedInVerified() &&
+        (request.auth.uid == userId || isRootAdmin()) &&
+        isWithinFiveGb() &&
+        request.resource.contentType.matches('video/.*');
+      allow delete: if isRootAdmin() || (isSignedInVerified() && request.auth.uid == userId);
+    }
+
+    // Local advertisement photos (public read, verified owner or admin write, up to 5 GB)
+    match /ad_media/photos/{userId}/{fileName} {
+      allow read: if true;
+      allow create, update: if isSignedInVerified() &&
+        (request.auth.uid == userId || isRootAdmin()) &&
+        isWithinFiveGb() &&
+        request.resource.contentType.matches('image/.*');
+      allow delete: if isRootAdmin() || (isSignedInVerified() && request.auth.uid == userId);
+    }
+
+    // Local advertisement videos (public read, verified owner or admin write, up to 5 GB)
+    match /ad_media/videos/{userId}/{fileName} {
+      allow read: if true;
+      allow create, update: if isSignedInVerified() &&
+        (request.auth.uid == userId || isRootAdmin()) &&
+        isWithinFiveGb() &&
+        request.resource.contentType.matches('video/.*');
+      allow delete: if isRootAdmin() || (isSignedInVerified() && request.auth.uid == userId);
+    }
+
+    // Deny all other storage paths by default
+    match /{allPaths=**} {
+      allow read, write: if false;
+    }
+  }
+}
